@@ -67,7 +67,7 @@ switch lower(cfg.smoothing_name)
         cfg.smoothing_dir = fullfile( ...
             cfg.dataset_dir, ...
             'derivatives', ...
-            'SUSAN');
+            'SUSAN_robustrange');
 
     otherwise
 
@@ -81,13 +81,13 @@ end
 % SPM BATCH
 % =========================================================================
 
-cfg.jobfile = {fullfile(pwd, 'batch_spm_ageNonLinear_job.m')};
+cfg.jobfile = {fullfile(pwd, 'batch_spm_ageLinear_job.m')};
 
 %% ========================================================================
 % RANDOM FIELD THEORY PARAMETERS
 % =========================================================================
 
-cfg.rft_hypothesis = 2;
+cfg.rft_hypothesis = 1;
 
 cfg.rft_names = {
     'rft0'
@@ -101,7 +101,7 @@ cfg.rft_name = ...
 % SPM DEFAULTS
 % -------------------------------------------------------------------------
 
-cfg.rft_nonstationary = 1;
+cfg.rft_nonstationary = 0;
 
 cfg.ufp = 0.5;
 
